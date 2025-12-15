@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="dashboard-view" class="view-container">
+        
+        <header class="dashboard-header">
+            <h1>Fitness Tracker</h1>
+            <div class="user-info" style="cursor: pointer;">
+                <span>Hello, Alex!</span>
+                <div class="profile-avatar"></div>
+            </div>
+        </header>
+
+        <section class="quick-action">
+            <button class="log-button">+ Log New Workout</button>
+        </section>
+
+        <h2>Daily Goals</h2>
+        <section class="daily-metrics-grid">
+            
+            <div class="metric-card">
+                <svg class="progress-ring" width="120" height="120" id="steps-ring-svg">
+                    <circle class="ring-bg" stroke="#e6e6e6" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                    <circle class="ring-progress" stroke="#4CAF50" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"
+                            stroke-dasharray="326.72" stroke-dashoffset="326.72" stroke-linecap="round"/>
+                    <text x="60" y="65" text-anchor="middle" class="progress-value">0%</text>
+                </svg>
+                <p class="metric-label">Steps (0/10k)</p>
+            </div>
+
+            <div class="metric-card">
+                <svg class="progress-ring" width="120" height="120" id="calories-ring-svg">
+                    <circle class="ring-bg" stroke="#e6e6e6" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                    <circle class="ring-progress" stroke="#F44336" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"
+                            stroke-dasharray="326.72" stroke-dashoffset="326.72" stroke-linecap="round"/>
+                    <text x="60" y="65" text-anchor="middle" class="progress-value">0%</text>
+                </svg>
+                <p class="metric-label">Calories (0/500)</p>
+            </div>
+
+            <div class="metric-card">
+                <svg class="progress-ring" width="120" height="120" id="minutes-ring-svg">
+                    <circle class="ring-bg" stroke="#e6e6e6" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                    <circle class="ring-progress" stroke="#2196F3" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"
+                            stroke-dasharray="326.72" stroke-dashoffset="326.72" stroke-linecap="round"/>
+                    <text x="60" y="65" text-anchor="middle" class="progress-value">0%</text>
+                </svg>
+                <p class="metric-label">Active Min (0/30)</p>
+            </div>
+            
+        </section>
+
+        <h2>Recent Workouts</h2>
+        <section class="recent-activity-list">
+            <ul class="workout-list">
+                <li class="workout-item no-data">
+                    <span class="details">Log your next activity!</span>
+                </li>
+            </ul>
+        </section>
+        
+        <section class="activity-chart">
+            <h2>Weekly Trend</h2>
+            <div class="chart-box">
+                <p>Visualization (e.g., Bar Chart) goes here.</p>
+            </div>
+        </section>
+        
+    </div>
+    <div id="profile-view" class="view-container hidden">
+        <header class="profile-header">
+            <button id="back-to-dashboard" class="back-button">← Back to Dashboard</button>
+            <h1>My Profile & Settings</h1>
+        </header>
+
+        <section class="user-details-card">
+            <h2>Personal Information</h2>
+            <form id="profile-form">
+                
+                <div class="form-group-inline">
+                    <div class="form-group">
+                        <label for="profile-name">Name:</label>
+                        <input type="text" id="profile-name" value="Alex Johnson" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-weight">Weight (kg):</label>
+                        <input type="number" id="user-weight" value="70" min="40" required>
+                    </div>
+                </div>
+
+                <div class="form-group-inline">
+                    <div class="form-group">
+                        <label for="user-height">Height (cm):</label>
+                        <input type="number" id="user-height" value="175" min="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-age">Age:</label>
+                        <input type="number" id="user-age" value="28" min="18" required>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 30px;">Unit Preferences</h2>
+                <div class="form-group">
+                    <label>Distance Unit:</label>
+                    <div class="unit-selector">
+                        <input type="radio" id="unit-km" name="distance-unit" value="km" checked>
+                        <label for="unit-km">Kilometers (km)</label>
+                        
+                        <input type="radio" id="unit-mi" name="distance-unit" value="mi">
+                        <label for="unit-mi">Miles (mi)</label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-button" style="background-color: #3498db;">Save Profile</button>
+            </form>
+        </section>
+    </div>
+    <div id="workout-maker-view" class="view-container hidden">
+        <header class="profile-header">
+            <button id="back-to-dashboard-from-maker" class="back-button">← Back to Dashboard</button>
+            <h1>Create New Routine</h1>
+        </header>
+
+        <section class="routine-builder-card">
+            <form id="routine-form">
+                
+                <div class="form-group">
+                    <label for="routine-name">Routine Name:</label>
+                    <input type="text" id="routine-name" placeholder="e.g., Upper Body Strength" required>
+                </div>
+
+                <h2>Exercises</h2>
+                <div id="exercises-list">
+                    </div>
+
+                <button type="button" id="add-exercise-btn" class="submit-button" style="background-color: #4CAF50; margin-bottom: 20px;">
+                    + Add Exercise
+                </button>
+                
+                <button type="submit" class="submit-button" style="background-color: #3498db;">
+                    Save Routine Template
+                </button>
+            </form>
+        </section>
+    </div>
+    <div id="workout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="close-modal">&times;</span>
+            <h2>Log Your Workout</h2>
+            <form id="logging-form">
+
+                <div class="form-group">
+                    <label>Activity Type:</label>
+                    <div class="activity-picker">
+                        <button type="button" class="activity-btn" data-activity="Run">🏃‍♂️ Run</button>
+                        <button type="button" class="activity-btn" data-activity="Cycle">🚴‍♀️ Cycle</button>
+                        <button type="button" class="activity-btn" data-activity="Weights">🏋️‍♂️ Weights</button>
+                        <button type="button" class="activity-btn" data-activity="Walk">🚶‍♀️ Walk</button>
+                    </div>
+                </div>
+
+                <div class="form-group-inline">
+                    <div class="form-group">
+                        <label for="date">Date:</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Duration (min):</label>
+                        <input type="number" id="duration" placeholder="e.g., 30" min="1" required>
+                    </div>
+                </div>
+
+                <div id="dynamic-metrics-field">
+                    <div class="form-group" id="default-metric">
+                        <label for="calories">Calories Burned (manual/estimated):</label>
+                        <input type="number" id="calories" placeholder="e.g., 300">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes:</label>
+                    <textarea id="notes" rows="3" placeholder="How was the workout?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Save Activity</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
